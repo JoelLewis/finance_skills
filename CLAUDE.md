@@ -22,6 +22,13 @@ the source of truth.
 
 Skills are installed into a project's `.claude/skills/` via `install.sh`.
 
+## Commands
+
+- `pip install -r requirements-dev.txt` — dev deps (numpy, scipy, pandas, pytest, hypothesis)
+- `pytest tests -v` — runs every script's `--verify` plus property tests (same as CI, Python 3.11 and 3.13)
+- `./install.sh --check` — validates plugin manifests, skill dirs, and the counts in this file
+- `./install.sh --list` — list plugins
+
 ## Working With Skills
 
 ### Skill Structure
@@ -71,7 +78,7 @@ Only quantitative skills (core, wealth-management) get Python scripts. Scripts s
 - No emojis in skill content
 - Compliance skills cite specific rule numbers and act sections inline
 - Cross-references include the plugin name and a brief description of the relationship
-- Do not add features, tests, or tooling beyond what is explicitly requested
+- Do not add features or tooling beyond what is explicitly requested; new scripts need a `--verify` mode (picked up by `tests/test_verify_scripts.py`)
 
 ## Linear
 
